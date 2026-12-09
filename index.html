@@ -545,89 +545,62 @@
       transform: scale(1.06);
     }
 
-    /* PONENTES MAGISTRALES · ESTILO GAFETE / CREDENCIAL CIGED */
+    /* PONENTES MAGISTRALES · TARJETA HORIZONTAL ELEGANTE */
     .ciep-speaker-credential {
-      background-color: var(--oxford-dark);
+      background: rgba(255, 255, 255, 0.04);
       border-radius: 1rem;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      overflow: hidden;
-      box-shadow: 0 8px 20px -4px rgba(2, 28, 55, 0.5);
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 1rem;
+      box-shadow: 0 8px 24px -6px rgba(2, 28, 55, 0.45);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 1rem;
       height: 100%;
-    }
-    .ciep-speaker-credential:hover {
-      transform: translateY(-5px);
-      border-color: var(--sinopia);
-      box-shadow: 0 18px 32px -5px rgba(228, 59, 0, 0.3);
-    }
-    .ciep-credential-top {
-      background-color: #FFFFFF;
-      padding: 0.6rem 0.6rem 0.5rem;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      border-bottom: 2.5px solid var(--sinopia);
+      text-align: left;
     }
     @media (min-width: 640px) {
-      .ciep-credential-top {
-        padding: 0.85rem 0.85rem 0.75rem;
+      .ciep-speaker-credential {
+        padding: 1.35rem;
+        gap: 1.25rem;
       }
     }
-    .ciep-credential-photo-frame {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      max-width: 180px;
-      margin-left: auto;
-      margin-right: auto;
-      border-radius: 0.65rem;
-      border: 3px solid var(--sinopia);
+    .ciep-speaker-credential:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(242, 204, 143, 0.55);
+      box-shadow: 0 14px 30px -6px rgba(2, 28, 55, 0.65);
+    }
+    .ciep-speaker-photo {
+      width: 88px;
+      height: 88px;
+      border-radius: 0.75rem;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      background-color: #F1F5F9;
       overflow: hidden;
-      box-shadow: 0 3px 10px rgba(228, 59, 0, 0.2);
-      background-color: var(--slate-100);
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(2, 28, 55, 0.35);
     }
-    @media (max-width: 640px) {
-      .ciep-credential-photo-frame {
-        border-width: 2.5px;
-        border-radius: 0.55rem;
-        max-width: 140px;
+    @media (min-width: 640px) {
+      .ciep-speaker-photo {
+        width: 116px;
+        height: 116px;
       }
     }
-    .ciep-photo-overlay-badge {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: linear-gradient(180deg, rgba(2, 28, 55, 0.75) 0%, rgba(2, 28, 55, 0.98) 100%);
-      color: #FFFFFF;
-      padding: 0.35rem 0.5rem;
-      text-align: center;
-      backdrop-filter: blur(4px);
-    }
-    .ciep-credential-photo-frame img {
+    .ciep-speaker-photo img {
       width: 100% !important;
       height: 100% !important;
       object-fit: cover !important;
       object-position: center top !important;
       display: block !important;
     }
-    .ciep-credential-bottom {
-      background: linear-gradient(180deg, #021C37 0%, #032A53 100%);
-      padding: 0.75rem 0.85rem 0.85rem;
+    .ciep-speaker-info {
       flex: 1;
+      min-width: 0;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      text-align: center;
-      border-bottom: 3px solid var(--sinopia);
-    }
-    @media (min-width: 640px) {
-      .ciep-credential-bottom {
-        padding: 0.85rem 1rem;
-      }
+      text-align: left;
     }
 
     /* CABECERA ELEGANTE DE EJE TEMÁTICO (CARRUSEL CIEP 2027) */
@@ -672,36 +645,24 @@
     .ciep-speakers-track::-webkit-scrollbar {
       display: none;
     }
-    /* MÓVIL (Hasta 640px): EXACTAMENTE 2 tarjetas visibles */
+    /* MÓVIL (Hasta 899px): 1 tarjeta horizontal visible */
     .ciep-speakers-track .ciep-speaker-credential {
-      flex: 0 0 calc((100% - var(--carousel-gap)) / 2);
-      width: calc((100% - var(--carousel-gap)) / 2);
-      max-width: calc((100% - var(--carousel-gap)) / 2);
+      flex: 0 0 100%;
+      width: 100%;
+      max-width: 100%;
       min-width: 0;
       scroll-snap-align: start;
     }
-    /* TABLET (641px a 1023px): 3 tarjetas visibles */
-    @media (min-width: 641px) and (max-width: 1023px) {
-      .ciep-speakers-track {
-        --carousel-gap: 1.15rem;
-        padding: 0.65rem 0.25rem 1.35rem 0.25rem;
-      }
-      .ciep-speakers-track .ciep-speaker-credential {
-        flex: 0 0 calc((100% - (2 * var(--carousel-gap))) / 3);
-        width: calc((100% - (2 * var(--carousel-gap))) / 3);
-        max-width: calc((100% - (2 * var(--carousel-gap))) / 3);
-      }
-    }
-    /* WEB / ESCRITORIO (1024px o más): EXACTAMENTE 4 tarjetas visibles */
-    @media (min-width: 1024px) {
+    /* WEB / ESCRITORIO (900px o más): EXACTAMENTE 2 tarjetas horizontales visibles */
+    @media (min-width: 900px) {
       .ciep-speakers-track {
         --carousel-gap: 1.5rem;
         padding: 0.75rem 0.25rem 1.5rem 0.25rem;
       }
       .ciep-speakers-track .ciep-speaker-credential {
-        flex: 0 0 calc((100% - (3 * var(--carousel-gap))) / 4);
-        width: calc((100% - (3 * var(--carousel-gap))) / 4);
-        max-width: calc((100% - (3 * var(--carousel-gap))) / 4);
+        flex: 0 0 calc((100% - var(--carousel-gap)) / 2);
+        width: calc((100% - var(--carousel-gap)) / 2);
+        max-width: calc((100% - var(--carousel-gap)) / 2);
       }
     }
     .ciep-carousel-btn {
@@ -1758,49 +1719,22 @@
       const card = document.createElement('div');
       card.className = 'ciep-speaker-credential cursor-pointer group';
       card.innerHTML = `
-        <div class="ciep-credential-top">
-          <!-- Header compacto: Logo + País -->
-          <div class="flex items-center justify-between w-full mb-1">
-            <div class="flex items-center gap-1">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="width:14px;height:14px;flex-shrink:0;"><circle cx="12" cy="12" r="11" fill="#E43B00"/><circle cx="12" cy="12" r="7" fill="none" stroke="#FFFFFF" stroke-width="1.5"/><text x="12" y="15.5" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="900" font-family="Arial,sans-serif">C</text></svg>
-              <span class="text-[8px] sm:text-[10px] font-black text-oxford tracking-tight">CIEP <span class="text-sinopia">2027</span></span>
-            </div>
-            <div style="display:inline-flex;align-items:center;gap:4px;background:#F1F5F9;border:1px solid #CBD5E1;padding:2px 8px;border-radius:9999px;font-size:10px;font-weight:700;color:#032A53;white-space:nowrap;">
-              <span style="width:6px;height:6px;border-radius:50%;background:#E43B00;display:inline-block;flex-shrink:0;"></span>
-              <span>${speaker.country}</span>
-            </div>
-          </div>
-
-          <!-- Badge CONFERENCISTA MAGISTRAL (solo desktop, oculto en móvil) -->
-          <div class="hidden sm:block text-center my-1">
-            <div class="text-[9px] font-extrabold uppercase tracking-widest text-sinopia leading-none">CONFERENCISTA</div>
-            <div class="text-[11px] font-black text-sinopia tracking-tight mt-0.5">MAGISTRAL</div>
-          </div>
-
-          <!-- Foto con marco Sinopia -->
-          <div class="ciep-credential-photo-frame mt-1 sm:mt-0">
-            <img src="${speaker.img}" alt="${speaker.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy">
-          </div>
+        <!-- Foto cuadrada izquierda -->
+        <div class="ciep-speaker-photo">
+          <img src="${speaker.img}" alt="${speaker.name}" class="group-hover:scale-105 transition-transform duration-300" loading="lazy">
         </div>
 
-        <!-- Zona inferior: nombre + cargo (sin duplicado) -->
-        <div class="ciep-credential-bottom">
-          <div>
-            <h4 class="text-[11px] sm:text-sm font-bold text-white group-hover:text-champagne transition-colors leading-tight line-clamp-2">
-              ${speaker.name}
-            </h4>
-            <p class="text-[9px] sm:text-xs text-slate-300 mt-1 line-clamp-2 leading-tight">
-              ${speaker.role}
-            </p>
-          </div>
-
-          <div class="mt-2 pt-1.5 border-t border-white/10 flex items-center justify-center">
-            <span style="color:#F2CC8F;font-size:10px;font-weight:700;display:inline-flex;align-items:center;gap:3px;">
-              Ver perfil <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:11px;height:11px;"><path d="M9 18l6-6-6-6"/></svg>
-            </span>
-          </div>
-
-
+        <!-- Información derecha -->
+        <div class="ciep-speaker-info">
+          <h4 class="text-white font-bold tracking-tight group-hover:text-champagne transition-colors" style="font-size:1.08rem;line-height:1.25;margin:0;">
+            ${speaker.name}
+          </h4>
+          <p style="color:#F2CC8F;font-size:0.78rem;font-weight:600;line-height:1.35;margin:4px 0 0;">
+            ${speaker.role} | ${speaker.institution}
+          </p>
+          <p style="color:rgba(255,255,255,0.85);font-size:0.82rem;line-height:1.5;margin:10px 0 0;">
+            ${speaker.topic}. (${speaker.country})
+          </p>
         </div>
       `;
       card.addEventListener('click', () => openSpeakerModal(speaker));
